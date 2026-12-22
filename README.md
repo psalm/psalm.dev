@@ -14,7 +14,7 @@ Has the source for psalm.dev
 - Run `mkdocs build` with [MkDocs](https://www.mkdocs.org/) 1.1 and mkdocs-material 4.6.3, the versions on the server (they need Python 3.9 or older)
 
 The server builds the HTML docs when this repository's master branch deploys, and when a workflow of vimeo/psalm
-calls `/rebuild-docs` (`views/rebuild_docs.php`) after a docs change. The Markdown pages (`/docs/....md`) read
+calls `/webhooks/rebuild-docs` (`views/rebuild_docs.php`) after a docs change. The Markdown pages (`/docs/....md`) read
 `vendor/vimeo/psalm/docs` directly, so they can be newer than the HTML.
 
 ## To build styles (these files get committed)

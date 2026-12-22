@@ -1,7 +1,7 @@
 <?php declare(strict_types=1);
 
 /**
- * Rebuilds the HTML docs from vendor/vimeo/psalm/docs: POST /rebuild-docs with the token in X-Deploy-Token.
+ * Rebuilds the HTML docs from vendor/vimeo/psalm/docs: POST /webhooks/rebuild-docs with the token in X-Deploy-Token.
  *
  * Called by a GitHub Actions workflow of vimeo/psalm, whose logs are public: responses must not contain
  * server paths or command output. The request only decides whether the build runs, never what runs.
