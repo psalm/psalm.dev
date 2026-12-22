@@ -89,7 +89,7 @@ $env = [
     'PATH' => '/usr/local/bin:/usr/bin:/bin:' . $home . '/.local/bin',
     'HOME' => $home,
     // mkdocs refuses to run without a UTF-8 locale, and C.UTF-8 is missing on older systems
-    'LC_ALL' => setlocale(LC_CTYPE, 'C.UTF-8', 'en_US.UTF-8', 'en_GB.UTF-8') ?: 'en_US.UTF-8',
+    'LC_ALL' => (string) setlocale(LC_CTYPE, 'C.UTF-8', 'en_US.UTF-8', 'en_GB.UTF-8'),
 ];
 
 // Built next to the live docs: a failed build leaves them untouched
