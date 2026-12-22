@@ -22,7 +22,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     exit;
 }
 
-if (!hash_equals(DEPLOY_TOKEN_SHA256, hash('sha256', (string) ($_SERVER['HTTP_X_DEPLOY_TOKEN'] ?? '')))) {
+if (!hash_equals(DEPLOY_TOKEN_SHA256, hash('sha256', $_SERVER['HTTP_X_DEPLOY_TOKEN'] ?? ''))) {
     http_response_code(403);
     echo "Forbidden\n";
     exit;
