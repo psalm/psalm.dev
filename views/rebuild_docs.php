@@ -88,7 +88,8 @@ $home = function_exists('posix_getpwuid') ? (posix_getpwuid(posix_geteuid())['di
 $env = [
     'PATH' => '/usr/local/bin:/usr/bin:/bin:' . $home . '/.local/bin',
     'HOME' => $home,
-    'LC_ALL' => 'C.UTF-8',
+    // mkdocs refuses to run without a UTF-8 locale, and C.UTF-8 is missing on older systems
+    'LC_ALL' => (string) setlocale(LC_CTYPE, 'C.UTF-8', 'en_US.UTF-8', 'en_GB.UTF-8'),
 ];
 
 // Built next to the live docs: a failed build leaves them untouched
