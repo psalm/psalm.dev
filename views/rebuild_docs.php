@@ -4,7 +4,7 @@
  * Rebuilds the HTML docs from vendor/vimeo/psalm/docs: POST /webhooks/rebuild-docs with the token in X-Deploy-Token.
  *
  * Called by a GitHub Actions workflow of vimeo/psalm, whose logs are public: responses must not contain
- * server paths or command output. The request only decides whether the build runs, never what runs.
+ * server paths or full command output. The request only decides whether the build runs, never what runs.
  */
 
 // SHA-256 of the PSALM_DEV_DEPLOY_TOKEN Actions secret of vimeo/psalm. Safe to publish only because the token
@@ -46,6 +46,16 @@ function installed_psalm_commit(string $root): string
     );
 
     return array_column($installed['packages'], null, 'name')['vimeo/psalm']['source']['reference'] ?? '';
+}
+
+// The line of the output that names the error, without paths: nobody can read the server's error log
+function mkdocs_error(string $output): string
+{
+    $lines = array_values(array_filter(array_map('trim', explode("\n", $output))));
+    $errors = preg_grep('/^(?:[\w.]+(?:Error|Exception)\b|Error\b|ERROR\b)/', $lines) ?: array_slice($lines, -1);
+    $error = preg_replace(['~[^\s\'"]*[/\\\\][^\s\'"]*~', '/[^\x20-\x7E]/'], ['<path>', '?'], (string) end($errors));
+
+    return substr((string) $error, 0, 160);
 }
 
 $root = dirname(__DIR__);
@@ -102,7 +112,7 @@ if ($exit_code !== 0 || !is_file($next . '/index.html')) {
     respond(500, match ($exit_code) {
         124 => 'mkdocs did not finish within 5 minutes',
         126, 127 => 'mkdocs was not found or may not be run',
-        default => 'mkdocs failed (exit code ' . $exit_code . ')',
+        default => 'mkdocs failed (exit code ' . $exit_code . '): ' . mkdocs_error($output),
     });
 }
 
