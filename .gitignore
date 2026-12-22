@@ -13,3 +13,6 @@ node_modules
 package-lock.json
 # Docs toolchain, created by the InstallDocsPythonToolchain migration
 /.venv-docs/
+# Working directories of views/rebuild_docs.php
+/.docs-next/
+/.docs-previous/
