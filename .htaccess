@@ -92,6 +92,8 @@ Redirect 307 /v2/ https://registry.hub.docker.com/v2/
 
 RewriteEngine On
 RewriteBase /
+# The blog feed. The article rule below cannot match it, as article names have no dot
+RewriteRule ^articles/feed\.xml$ /views/feed.php [L,NC]
 RewriteRule ^articles/([a-z0-9\-]+)/?$ /views/article.php?name=$1 [L,NC]
 RewriteRule ^articles/?$ /views/articles/index.php [L,NC]
 RewriteRule ^articles/auth/save/?$ /views/articles/auth_save.php [L,NC]

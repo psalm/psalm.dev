@@ -23,6 +23,7 @@ function page_meta(?string $description = null, string|false|null $canonical = n
 <?php if ($canonical !== false && $canonical !== ''): ?>
 <link rel="canonical" href="<?= htmlspecialchars($canonical, ENT_QUOTES) ?>" />
 <?php endif ?>
+<link rel="alternate" type="application/rss+xml" title="Psalm blog" href="https://psalm.dev/articles/feed.xml">
 <meta property="og:site_name" content="Psalm" />
 <meta property="og:image" content="https://psalm.dev/psalm_preview_2026.png" />
 <meta property="og:image:width" content="1200" />
