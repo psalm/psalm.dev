@@ -21,7 +21,7 @@ if (is_array($posted_settings)) {
     }
 }
 $canonical_url = $playground_page ? 'https://psalm.dev/play' : 'https://psalm.dev/';
-// homepage news: up to three articles from the last two weeks, listed under the playground widget
+// homepage news: up to five articles from the last two months, listed under the playground widget
 $fresh_articles = $playground_page ? [] : PsalmDotOrg\FreshArticle::recent(dirname(__DIR__) . '/assets/articles');
 ?>
 <!DOCTYPE html>
