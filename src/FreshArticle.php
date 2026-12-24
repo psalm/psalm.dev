@@ -16,7 +16,7 @@ use function trim;
 use function usort;
 
 /**
- * Blog articles published within the last few days, for the homepage news list.
+ * Blog articles published within the last two months, for the homepage news list.
  *
  * Reads only each article's frontmatter: the blog library renders every article's Markdown,
  * which is too much work for each homepage view.
@@ -38,7 +38,7 @@ final class FreshArticle
      *
      * @return list<self>
      */
-    public static function recent(string $article_dir, int $max_age_days = 14, int $limit = 3): array
+    public static function recent(string $article_dir, int $max_age_days = 60, int $limit = 5): array
     {
         $timezone = new DateTimeZone(self::TIMEZONE);
         $now = new DateTimeImmutable('now', $timezone);
