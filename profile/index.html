@@ -246,7 +246,7 @@ const t0 = performance.now();
 const VIEWER_VERSION = '2026-12-24';
 const SUPPORTED_SCHEMAS = [1];
 // the profiles in examples/ that ?file=<name> opens
-const EXAMPLES = new Map([['wordpress', 'examples/wordpress.json']]);
+const EXAMPLES = new Map([['wordpress', 'examples/wordpress-2026.json']]);
 // the page as it was delivered, for "Save as standalone HTML"
 const pristine = document.documentElement.cloneNode(true);
 // psalm.dev serves its fonts from the same origin; a saved copy opened from disk falls back to the system fonts
@@ -1112,7 +1112,7 @@ async function loadExample(name) {
     const res = await fetch(path);
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const d = await res.json();
-    if (!current) render(d, name + '.json');
+    if (!current) render(d, path.split('/').pop());
   } catch (err) { fail(`Could not open the example "${name}": ${err.message}`); }
 }
 const fileInput = $('#file');
