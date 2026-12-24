@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Psalm performance report</title>
@@ -227,6 +227,7 @@ body > footer p { margin: 0 auto; }
   <section id="empty" hidden aria-labelledby="h-empty">
     <h2 id="h-empty">Drop a perf.json here, or choose a file</h2>
     <p><button type="button" id="open2" class="primary">Choose a file&hellip;</button></p>
+    <p id="example" hidden>No profile yet? <a href="?file=wordpress">Open an example: WordPress</a></p>
     <p>Write the file with Psalm:</p>
     <pre><code>psalm --debug-performance=perf.json</code></pre>
     <p class="muted">The file is read in your browser and sent nowhere.</p>
@@ -242,8 +243,10 @@ body > footer p { margin: 0 auto; }
 (() => {
 'use strict';
 const t0 = performance.now();
-const VIEWER_VERSION = '2026-11-24';
+const VIEWER_VERSION = '2026-12-24';
 const SUPPORTED_SCHEMAS = [1];
+// the profiles in examples/ that ?file=<name> opens
+const EXAMPLES = new Map([['wordpress', 'examples/wordpress.json']]);
 // the page as it was delivered, for "Save as standalone HTML"
 const pristine = document.documentElement.cloneNode(true);
 // psalm.dev serves its fonts from the same origin; a saved copy opened from disk falls back to the system fonts
@@ -1098,7 +1101,19 @@ async function loadFile(file) {
     const d = JSON.parse(text);
     if (!d || typeof d !== 'object' || Array.isArray(d) || (!d.totals && !d.stages && !d.files)) throw new Error('This does not look like a Psalm performance profile (no "totals", "stages" or "files" key).');
     render(d, file.name);
+    // the address must not name an example while another profile is shown
+    if (location.search) history.replaceState(null, '', location.pathname);
   } catch (err) { fail('Could not open ' + file.name + ': ' + err.message); }
+}
+async function loadExample(name) {
+  const path = EXAMPLES.get(name);
+  if (!path) { fail(`There is no example profile named "${name}". Available: ${[...EXAMPLES.keys()].join(', ')}.`); return; }
+  try {
+    const res = await fetch(path);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const d = await res.json();
+    if (!current) render(d, name + '.json');
+  } catch (err) { fail(`Could not open the example "${name}": ${err.message}`); }
 }
 const fileInput = $('#file');
 $('#open').onclick = $('#open2').onclick = () => fileInput.click();
@@ -1118,7 +1133,14 @@ const dumpEl = $('#dump'), raw = dumpEl.textContent.trim();
 if (raw) {
   try { render(JSON.parse(raw), dumpEl.dataset.source || ''); }
   catch (err) { fail('The embedded profile could not be rendered: ' + err.message); console.error(err); }
-} else { $('#empty').hidden = false; setFoot(null); }
+} else {
+  setFoot(null);
+  // a saved copy opened from disk can't fetch the examples
+  const online = /^https?:$/.test(location.protocol);
+  $('#example').hidden = !online;
+  const example = online ? new URLSearchParams(location.search).get('file') : null;
+  if (example === null) $('#empty').hidden = false; else loadExample(example);
+}
 window.__loadMs = Math.round(performance.now() - t0);
 })();
 </script>
