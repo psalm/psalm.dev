@@ -151,17 +151,31 @@ div.post {
     table {
         width: 100%;
         margin: 0 auto;
-        
+        border-spacing: 0;
+
         th {
             padding: 0 0 0.5em 0;
             font-weight: 500;
             border-bottom: 1px solid #CCC;
             text-align: left;
             vertical-align: bottom;
+
+            // Markdown column alignment, which the rule above would override
+            &[align=right] {
+                text-align: right;
+            }
+
+            &[align=center] {
+                text-align: center;
+            }
         }
 
         td {
             padding: 0.5em 0 0;
+        }
+
+        th + th, td + td {
+            padding-left: .75em;
         }
     }
 
@@ -247,7 +261,7 @@ div.post {
 
 @media all and (min-device-width: 1022px) {
     div.post {
-        p, h1, h2, h3, h4 {
+        p, h1, h2, h3, h4, table {
             padding-left: 0;
             padding-right: 0;
         }
