@@ -141,3 +141,96 @@ body.front {
         font-size: 14px;
     }
 }
+
+// homepage game: sheep at Psalm's gate (assets/js/gate.js), a full-width strip between the content and the footer
+.gate {
+    padding: 20px 0 28px;
+
+    h2 {
+        box-sizing: border-box;
+        max-width: 1024px;
+        margin: 0 auto 20px;
+        padding: 0 20px;
+        color: $heading-grey;
+        font-family: $font-sans;
+        font-weight: 500;
+        font-size: 28px;
+        line-height: 1.3;
+    }
+}
+
+.gate_field {
+    border: solid #000;
+    border-width: 2px 0;
+
+    canvas {
+        display: block;
+        width: 100%;
+        height: clamp(270px, 27vw, 380px);
+        image-rendering: pixelated;
+    }
+}
+
+.gate_status {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 6px 24px;
+    align-items: center;
+    max-width: 1024px;
+    margin: 0 auto;
+    padding: 12px 20px 0;
+    font-family: $font-sans;
+
+    p {
+        margin: 0;
+        font-weight: 500;
+        font-size: 18px;
+        font-variant-numeric: tabular-nums;
+    }
+
+    output {
+        overflow: hidden;
+        font-size: 16px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+
+        b {
+            color: $error-red;
+            font-weight: 500;
+        }
+    }
+
+    button {
+        height: 36px;
+        padding: 0 14px;
+        border: 2px solid #000;
+        border-radius: 0;
+        background: #fff;
+        color: #000;
+        font-family: $font-sans;
+        font-weight: 500;
+        font-size: 16px;
+        cursor: pointer;
+
+        &:hover {
+            background: #f5f5f5;
+        }
+
+        &:focus-visible {
+            outline: 2px solid $error-red;
+            outline-offset: 2px;
+        }
+    }
+
+    @media (max-width: 700px) {
+        & {
+            grid-template-columns: minmax(0, 1fr) auto;
+        }
+
+        output {
+            grid-row: 2;
+            grid-column: 1 / -1;
+        }
+    }
+}
