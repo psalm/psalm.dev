@@ -90,6 +90,18 @@ render_playground(htmlspecialchars($posted_code ?? PsalmDotOrg\HomepageExample::
     </section>
 <?php endif ?>
 </div>
+<?php if (!$playground_page) : ?>
+<section class="gate" aria-labelledby="gate_title">
+    <h2 id="gate_title">Agents write PHP. Psalm minds the gate.</h2>
+    <div class="gate_field"><canvas id="gate_field" role="img" aria-label="Pixel-art sheep, each standing for a code change, walk to a gate. Psalm finds that some are wolves in disguise and sends them back. The real sheep graze on the other side."></canvas></div>
+    <div class="gate_status">
+        <p><span id="gate_merged">0</span> through, <span id="gate_back">0</span> sent back</p>
+        <output id="gate_log" aria-live="off">Waiting for changes</output>
+        <button type="button" id="gate_more">Send 5 more</button>
+    </div>
+</section>
+<script src="<?= asset_url('/assets/js/gate.js') ?>" defer></script>
+<?php endif ?>
 <script>
 var settings = <?php echo json_encode($settings) ?>;
 </script>
