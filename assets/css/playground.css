@@ -121,8 +121,7 @@
 
     /* expanded: the playground takes the page */
     .pg_expandable:not(.pg_compact) .container.front .intro,
-    .pg_expandable:not(.pg_compact) .container.front .home_news,
-    .pg_expandable:not(.pg_compact) .gate {
+    .pg_expandable:not(.pg_compact) .container.front .home_news {
         display: none;
     }
 
